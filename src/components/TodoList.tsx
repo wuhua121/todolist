@@ -1,7 +1,15 @@
 import TodoItem from "./TodoItem";
 import VirtualScroll from "./VirtualScroll";
+import type { TodoItem as TodoItemType } from "../types";
 
-export default function TodoList({ list, onDelete, onToggleStatus, onUpdate }) {
+interface TodoListProps {
+  list: TodoItemType[];
+  onDelete: (id: string) => void;
+  onToggleStatus: (id: string, currentStatus: boolean) => void;
+  onUpdate: (id: string, content: string) => void;
+}
+
+export default function TodoList({ list, onDelete, onToggleStatus, onUpdate }: TodoListProps) {
 
   const row = (<div className="todo-list">
 
@@ -9,14 +17,13 @@ export default function TodoList({ list, onDelete, onToggleStatus, onUpdate }) {
       data={list}
       itemHeight={50}
       containerHeight={800}
-      renderItem={(item) => (
+      renderItem={(item: TodoItemType) => (
         <TodoItem key={item.id} item={item} onDelete={onDelete} onToggleStatus={onToggleStatus} onUpdate={onUpdate} />
       )}
     />
   </div>
-  )
+  );
   return <>
     {row}
-
   </>;
 }

@@ -1,7 +1,13 @@
-export default function TodoInput({ value, onChange, onAdd }) {
+interface TodoInputProps {
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onAdd: (value: string) => void;
+}
+
+export default function TodoInput({ value, onChange, onAdd }: TodoInputProps) {
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (event.key === 'Enter') {
-      onAdd(value)
+      onAdd(value);
     }
   }
   return <>

@@ -1,16 +1,24 @@
 import { useState } from "react";
+import type { TodoItem } from "../types";
 
-export default function TodoItem({ item, onDelete, onToggleStatus, onUpdate }) {
-  const [isEditing, setIsEditing] = useState(false)
-  const [content, setContent] = useState(item.content)
+interface TodoItemProps {
+  item: TodoItem;
+  onDelete: (id: string) => void;
+  onToggleStatus: (id: string, currentStatus: boolean) => void;
+  onUpdate: (id: string, content: string) => void;
+}
+
+export default function TodoItem({ item, onDelete, onToggleStatus, onUpdate }: TodoItemProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [content, setContent] = useState(item.content);
   function handleOk(id: string, content: string) {
-    console.log('handleOk', content)
-    onUpdate(id, content.trim())
-    setIsEditing(false)
+    console.log('handleOk', content);
+    onUpdate(id, content.trim());
+    setIsEditing(false);
   }
   function handleCancel() {
-    setIsEditing(false)
-    setContent(item.content)
+    setIsEditing(false);
+    setContent(item.content);
   }
   return <>
     <div className="todo-item">
